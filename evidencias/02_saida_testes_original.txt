@@ -1,0 +1,53 @@
+[PASSOU] CT01   calcularAcrescimo | esperado: 0.0 | observado: 0.0
+[PASSOU] CT02   calcularAcrescimo | esperado: 16.0 | observado: 16.0
+[PASSOU] CT03   calcularAcrescimo | esperado: 6.0 | observado: 6.0
+[PASSOU] CT04   calcularAcrescimo | esperado: 0.0 | observado: 0.0
+[PASSOU] CT05   calcularAcrescimo | esperado: NullPointerException | observado: NullPointerException
+[PASSOU] CT06   calcularAcrescimo | esperado: 8.0 | observado: 8.0
+[FALHOU] CT07   calcularAcrescimo | esperado: rejeitar (parcelas < 1) | observado: 3.0
+[FALHOU] CT08   calcularAcrescimo | esperado: 8.0 ou rejeitar forma | observado: 0.0
+[FALHOU] CT09   calcularAcrescimo | esperado: rejeitar (subtotal < 0) | observado: -8.0
+[FALHOU] CT10   processar | esperado: false (pedido vazio) | observado: true; total=0.0
+[PASSOU] CT11   processar | esperado: true; total=50.0 | observado: true; total=50.0
+[FALHOU] CT12   processar | esperado: false (preco invalido) | observado: true; total=0.0
+[PASSOU] CT13   processar | esperado: true; total=100.0 | observado: true; total=100.0
+[PASSOU] CT14   processar | esperado: true; total=135.0 | observado: true; total=135.0
+[PASSOU] CT15   processar | esperado: false | observado: false
+[PASSOU] CT16   processar | esperado: false | observado: false
+[PASSOU] CT17   processar | esperado: false; total=0.0 | observado: false; total=0.0
+[FALHOU] CT18   processar x2 | esperado: false | observado: true; ultimoTotal=50.0
+[FALHOU] CT19   processar -> calcularAcrescimo | esperado: false | observado: true; ultimoTotal=50.0
+[PASSOU] CT20   processar | esperado: true; total=116.64 | observado: true; total=116.64
+[FALHOU] CT21   processar | esperado: true; total=0.3 | observado: true; total=0.30000000000000004
+[FALHOU] CT22   processar | esperado: false (preco invalido) | observado: true; total=50.0
+[FALHOU] CT23   processar | esperado: false (preco invalido) | observado: true; total=Infinity
+
+## Matriz de testes - codigo ORIGINAL
+
+| ID | Metodo | Caminho(s) | Entrada | Pre-condicao | Resultado esperado | Resultado observado | Situacao | Observacao |
+|---|---|---|---|---|---|---|---|---|
+| CT01 | calcularAcrescimo | C1: 1-2-3-9-10 \| percorrido: 1-2-3-9-10 | pagamento="PIX", subtotal=200.0, parcelas=1 | objeto novo | 0.0 | 0.0 | PASSOU | Caminho basico PIX |
+| CT02 | calcularAcrescimo | C2: 1-2-4-5-7-9-10 \| percorrido: 1-2-4-5-7-9-10 | pagamento="CREDITO", subtotal=200.0, parcelas=3 | objeto novo | 16.0 | 16.0 | PASSOU | Credito parcelado (8%) |
+| CT03 | calcularAcrescimo | C3: 1-2-4-6-7-9-10 \| percorrido: 1-2-4-6-7-9-10 | pagamento="CREDITO", subtotal=200.0, parcelas=1 | objeto novo | 6.0 | 6.0 | PASSOU | Credito a vista (3%) - limite parcelas = 1 |
+| CT04 | calcularAcrescimo | C4: 1-2-8-9-10 \| percorrido: 1-2-8-9-10 | pagamento="BOLETO", subtotal=200.0, parcelas=1 | objeto novo | 0.0 | 0.0 | PASSOU | Ramo default (forma sem acrescimo) |
+| CT05 | calcularAcrescimo | C5: 1-2-10 (excecao) \| percorrido: 1-2-10 | pagamento=null, subtotal=200.0, parcelas=1 | objeto novo | NullPointerException | NullPointerException | PASSOU | Aresta excepcional: switch em String null |
+| CT06 | calcularAcrescimo | C2 (limite) \| percorrido: 1-2-4-5-7-9-10 | pagamento="CREDITO", subtotal=100.0, parcelas=2 | objeto novo | 8.0 | 8.0 | PASSOU | Limite inferior do parcelado (parcelas = 2) |
+| CT07 | calcularAcrescimo | C3 (entrada invalida) \| percorrido: 1-2-4-6-7-9-10 | pagamento="CREDITO", subtotal=100.0, parcelas=0 | objeto novo | rejeitar (parcelas < 1) | 3.0 | **FALHOU** | DEFEITO EST-08: parcelas = 0 aceito e cobrado como a vista |
+| CT08 | calcularAcrescimo | C4 (entrada invalida) \| percorrido: 1-2-8-9-10 | pagamento="credito", subtotal=100.0, parcelas=3 | objeto novo | 8.0 ou rejeitar forma | 0.0 | **FALHOU** | DEFEITO EST-09: 'credito' minusculo cai no default e zera o acrescimo |
+| CT09 | calcularAcrescimo | C2 (entrada invalida) \| percorrido: 1-2-4-5-7-9-10 | pagamento="CREDITO", subtotal=-100.0, parcelas=3 | objeto novo | rejeitar (subtotal < 0) | -8.0 | **FALHOU** | DEFEITO EST-13: subtotal negativo gera acrescimo negativo |
+| CT10 | processar | P1: 1-2-6-9-10-11-13-14 (0 iteracoes) \| percorrido: 1-2-6-9-10-11-13-14 | precos=[], pagamento="PIX", vip=false, parcelas=1 | objeto novo (aprovado=false, ultimoTotal=0) | false (pedido vazio) | true; total=0.0 | **FALHOU** | DEFEITO EST-06: pedido sem itens e aprovado com total 0 |
+| CT11 | processar | P2: 1-2-3-4-5-2-6-9-10-11-13-14 (1 iteracao) \| percorrido: 1-2-3-4-5-2-6-9-10-11-13-14 | precos=[50.0], pagamento="PIX", vip=false, parcelas=1 | objeto novo (aprovado=false, ultimoTotal=0) | true; total=50.0 | true; total=50.0 | PASSOU | Caminho feliz minimo |
+| CT12 | processar | P3: 1-2-3-5-2-6-9-10-11-13-14 \| percorrido: 1-2-3-5-2-6-9-10-11-13-14 | precos=[-10.0], pagamento="PIX", vip=false, parcelas=1 | objeto novo (aprovado=false, ultimoTotal=0) | false (preco invalido) | true; total=0.0 | **FALHOU** | DEFEITO EST-05: preco negativo e ignorado em silencio e o pedido aprovado |
+| CT13 | processar | P4: 1-2-3-4-5-2-6-7-9-10-11-13-14 \| percorrido: 1-2-3-4-5-2-6-7-9-10-11-13-14 | precos=[100.0], pagamento="PIX", vip=true, parcelas=1 | objeto novo (aprovado=false, ultimoTotal=0) | true; total=100.0 | true; total=100.0 | PASSOU | Limite VIP: subtotal = 100 nao recebe desconto (regra '> 100') |
+| CT14 | processar | P5: 1-2-3-4-5-2-6-7-8-9-10-11-13-14 \| percorrido: 1-2-3-4-5-2-6-7-8-9-10-11-13-14 | precos=[150.0], pagamento="PIX", vip=true, parcelas=1 | objeto novo (aprovado=false, ultimoTotal=0) | true; total=135.0 | true; total=135.0 | PASSOU | VIP com desconto de 10% |
+| CT15 | processar | P6: 1-2-12-13-14 (excecao) \| percorrido: 1-2-12-13-14 | precos=null, pagamento="PIX", vip=false, parcelas=1 | objeto novo (aprovado=false, ultimoTotal=0) | false | false | PASSOU | NPE em precos.length capturada. Passa so porque o objeto e novo (ver CT18) |
+| CT16 | processar | P7: 1-2-6-9-12-13-14 (excecao) \| percorrido: 1-2-6-9-12-13-14 | precos=[], pagamento=null, vip=false, parcelas=1 | objeto novo (aprovado=false, ultimoTotal=0) | false | false | PASSOU | NPE vinda de calcularAcrescimo (interacao) capturada. Objeto novo (ver CT19) |
+| CT17 | processar | P8: 1-2-6-9-10-13-14 \| percorrido: 1-2-6-9-10-13-14 | precos={}, PIX, vip=false, parcelas=1 | subclasse stub: calcularAcrescimo retorna -100 | false; total=0.0 | false; total=0.0 | PASSOU | Ramo inalcancavel sem test double (EST-07) |
+| CT18 | processar x2 | P2 seguido de P6 | 1a: {50.0},PIX ; 2a: precos=null,PIX | 1a chamada aprovada (aprovado=true) | false | true; ultimoTotal=50.0 | **FALHOU** | DEFEITO CRITICO EST-01/EST-02: pedido invalido retorna APROVADO (estado da chamada anterior) |
+| CT19 | processar -> calcularAcrescimo | P2 seguido de P7 (C5 dentro) | 1a: {50.0},PIX ; 2a: {999.0}, pagamento=null | 1a chamada aprovada | false | true; ultimoTotal=50.0 | **FALHOU** | DEFEITO CRITICO EST-02/EST-04: NPE do switch e engolida e o retorno reaproveita o 'true' anterior |
+| CT20 | processar | P2 repetido (laco 3 iteracoes) \| percorrido: 1-2-3-4-5-2-3-4-5-2-3-4-5-2-6-7-8-9-10-11-13-14 | precos=[40.0, 60.0, 20.0], pagamento="CREDITO", vip=true, parcelas=3 | objeto novo (aprovado=false, ultimoTotal=0) | true; total=116.64 | true; total=116.64 | PASSOU | Multiplas iteracoes + VIP + credito parcelado (valor exato em centavos) |
+| CT21 | processar | P2 repetido (2 iteracoes) \| percorrido: 1-2-3-4-5-2-3-4-5-2-6-9-10-11-13-14 | precos=[0.1, 0.2], pagamento="PIX", vip=false, parcelas=1 | objeto novo (aprovado=false, ultimoTotal=0) | true; total=0.3 | true; total=0.30000000000000004 | **FALHOU** | DEFEITO EST-10: double para dinheiro (0.1 + 0.2 != 0.3) |
+| CT22 | processar | P3 + P2 (NaN) \| percorrido: 1-2-3-5-2-3-4-5-2-6-9-10-11-13-14 | precos=[NaN, 50.0], pagamento="PIX", vip=false, parcelas=1 | objeto novo (aprovado=false, ultimoTotal=0) | false (preco invalido) | true; total=50.0 | **FALHOU** | DEFEITO EST-05: NaN >= 0 e falso -> item descartado em silencio |
+| CT23 | processar | P2 (Infinity) \| percorrido: 1-2-3-4-5-2-6-9-10-11-13-14 | precos=[Infinity], pagamento="PIX", vip=false, parcelas=1 | objeto novo (aprovado=false, ultimoTotal=0) | false (preco invalido) | true; total=Infinity | **FALHOU** | DEFEITO EST-05: Infinity aceito -> total infinito aprovado |
+
+Resumo: 23 casos | 13 passaram | 10 falharam

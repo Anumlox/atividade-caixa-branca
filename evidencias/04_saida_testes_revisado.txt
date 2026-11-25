@@ -1,0 +1,65 @@
+[PASSOU] RT01   calcularAcrescimo | esperado: 0.0 | observado: 0.0
+[PASSOU] RT02   calcularAcrescimo | esperado: 16.0 | observado: 16.0
+[PASSOU] RT03   calcularAcrescimo | esperado: 6.0 | observado: 6.0
+[PASSOU] RT04   calcularAcrescimo | esperado: PedidoInvalidoException | observado: PedidoInvalidoException: Forma de pagamento nao suportada: 'BOLETO'. Use PIX ou CREDITO.
+[PASSOU] RT05   calcularAcrescimo | esperado: PedidoInvalidoException | observado: PedidoInvalidoException: Forma de pagamento nao informada.
+[PASSOU] RT06   calcularAcrescimo | esperado: 8.0 | observado: 8.0
+[PASSOU] RT07   calcularAcrescimo | esperado: PedidoInvalidoException | observado: PedidoInvalidoException: Numero de parcelas deve ser >= 1. Recebido: 0
+[PASSOU] RT08   calcularAcrescimo | esperado: 8.0 | observado: 8.0
+[PASSOU] RT09   calcularAcrescimo | esperado: PedidoInvalidoException | observado: PedidoInvalidoException: Valor-base do acrescimo deve ser >= 0. Recebido: -100.0
+[PASSOU] RT10   processar | esperado: REPROVADO (motivo contem "Pedido sem itens") | observado: REPROVADO: Pedido sem itens.
+[PASSOU] RT11   processar | esperado: APROVADO total=50.00 | observado: APROVADO total=50.00
+[PASSOU] RT12   processar | esperado: REPROVADO (motivo contem "negativo") | observado: REPROVADO: Preco do item 0 e negativo: -10.0
+[PASSOU] RT13   processar | esperado: APROVADO total=100.00 | observado: APROVADO total=100.00
+[PASSOU] RT14   processar | esperado: APROVADO total=135.00 | observado: APROVADO total=135.00
+[PASSOU] RT15   processar | esperado: REPROVADO (motivo contem "precos nao informada") | observado: REPROVADO: Lista de precos nao informada.
+[PASSOU] RT16   processar | esperado: REPROVADO (motivo contem "nao informada") | observado: REPROVADO: Forma de pagamento nao informada.
+[PASSOU] RT17   processar | esperado: APROVADO total=108.00 | observado: APROVADO total=108.00
+[PASSOU] RT18   processar x2 | esperado: REPROVADO; ultimoTotal=50.00 (ultimo aprovado) | observado: REPROVADO: Lista de precos nao informada.; ultimoTotal=50.00; ultimoResultado.aprovado=false
+[PASSOU] RT19   processar -> calcularAcrescimo | esperado: REPROVADO; ultimoTotal=50.00 | observado: REPROVADO: Forma de pagamento nao informada.; ultimoTotal=50.00
+[PASSOU] RT20   processar | esperado: APROVADO total=116.64 | observado: APROVADO total=116.64
+[PASSOU] RT21   processar | esperado: APROVADO total=0.30 | observado: APROVADO total=0.30
+[PASSOU] RT22   processar | esperado: REPROVADO (motivo contem "finito") | observado: REPROVADO: Preco do item 0 nao e um numero finito: NaN
+[PASSOU] RT23   processar | esperado: REPROVADO (motivo contem "finito") | observado: REPROVADO: Preco do item 0 nao e um numero finito: Infinity
+[PASSOU] RT24   processar | esperado: REPROVADO (motivo contem "Maximo de 12") | observado: REPROVADO: Maximo de 12 parcelas. Recebido: 13
+[PASSOU] RT25   processar | esperado: REPROVADO (motivo contem "PIX nao admite") | observado: REPROVADO: PIX nao admite parcelamento. Recebido: 2 parcelas.
+[PASSOU] RT26   processar | esperado: APROVADO total=90.01 | observado: APROVADO total=90.01
+[PASSOU] RT27   processar | esperado: REPROVADO (motivo contem "2 casas") | observado: REPROVADO: Preco do item 0 tem mais de 2 casas decimais: 10.005
+[PASSOU] RT28   processar | esperado: APROVADO total=30.00 | observado: APROVADO total=30.00
+[PASSOU] RT29   processar (concorrente) | esperado: 0 resultados trocados | observado: 0 resultados trocados
+
+## Matriz de testes - versao REVISADA
+
+| ID | Metodo | Caminho(s) | Entrada | Pre-condicao | Resultado esperado | Resultado observado | Situacao | Observacao |
+|---|---|---|---|---|---|---|---|---|
+| RT01 | calcularAcrescimo | - | pagamento="PIX", subtotal=200.0, parcelas=1 | objeto novo | 0.0 | 0.0 | PASSOU | PIX sem acrescimo (CT01) |
+| RT02 | calcularAcrescimo | - | pagamento="CREDITO", subtotal=200.0, parcelas=3 | objeto novo | 16.0 | 16.0 | PASSOU | Credito parcelado 8% (CT02) |
+| RT03 | calcularAcrescimo | - | pagamento="CREDITO", subtotal=200.0, parcelas=1 | objeto novo | 6.0 | 6.0 | PASSOU | Credito a vista 3% (CT03) |
+| RT04 | calcularAcrescimo | - | pagamento="BOLETO", subtotal=200.0, parcelas=1 | objeto novo | PedidoInvalidoException | PedidoInvalidoException: Forma de pagamento nao suportada: 'BOLETO'. Use PIX ou CREDITO. | PASSOU | Mudanca intencional: forma desconhecida e rejeitada (CT04, EST-09) |
+| RT05 | calcularAcrescimo | - | pagamento=null, subtotal=200.0, parcelas=1 | objeto novo | PedidoInvalidoException | PedidoInvalidoException: Forma de pagamento nao informada. | PASSOU | null nao gera mais NPE; erro de negocio com mensagem (CT05, EST-04) |
+| RT06 | calcularAcrescimo | - | pagamento="CREDITO", subtotal=100.0, parcelas=2 | objeto novo | 8.0 | 8.0 | PASSOU | Limite: 2 parcelas = parcelado (CT06) |
+| RT07 | calcularAcrescimo | - | pagamento="CREDITO", subtotal=100.0, parcelas=0 | objeto novo | PedidoInvalidoException | PedidoInvalidoException: Numero de parcelas deve ser >= 1. Recebido: 0 | PASSOU | Corrige CT07 (EST-08) |
+| RT08 | calcularAcrescimo | - | pagamento="credito", subtotal=100.0, parcelas=3 | objeto novo | 8.0 | 8.0 | PASSOU | Corrige CT08: texto normalizado (EST-09) |
+| RT09 | calcularAcrescimo | - | pagamento="CREDITO", subtotal=-100.0, parcelas=3 | objeto novo | PedidoInvalidoException | PedidoInvalidoException: Valor-base do acrescimo deve ser >= 0. Recebido: -100.0 | PASSOU | Corrige CT09 (EST-13) |
+| RT10 | processar | - | precos=[], pagamento="PIX", vip=false, parcelas=1 | objeto novo | REPROVADO (motivo contem "Pedido sem itens") | REPROVADO: Pedido sem itens. | PASSOU | Corrige CT10 (EST-06) |
+| RT11 | processar | - | precos=[50.0], pagamento="PIX", vip=false, parcelas=1 | objeto novo | APROVADO total=50.00 | APROVADO total=50.00 | PASSOU | CT11 |
+| RT12 | processar | - | precos=[-10.0], pagamento="PIX", vip=false, parcelas=1 | objeto novo | REPROVADO (motivo contem "negativo") | REPROVADO: Preco do item 0 e negativo: -10.0 | PASSOU | Corrige CT12 (EST-05) |
+| RT13 | processar | - | precos=[100.0], pagamento="PIX", vip=true, parcelas=1 | objeto novo | APROVADO total=100.00 | APROVADO total=100.00 | PASSOU | Limite VIP = 100 sem desconto (CT13) |
+| RT14 | processar | - | precos=[150.0], pagamento="PIX", vip=true, parcelas=1 | objeto novo | APROVADO total=135.00 | APROVADO total=135.00 | PASSOU | VIP 10% (CT14) |
+| RT15 | processar | - | precos=null, pagamento="PIX", vip=false, parcelas=1 | objeto novo | REPROVADO (motivo contem "precos nao informada") | REPROVADO: Lista de precos nao informada. | PASSOU | CT15 agora com motivo (EST-03) |
+| RT16 | processar | - | precos=[50.0], pagamento=null, vip=false, parcelas=1 | objeto novo | REPROVADO (motivo contem "nao informada") | REPROVADO: Forma de pagamento nao informada. | PASSOU | CT16 agora com motivo (EST-04) |
+| RT17 | processar | - | precos=[100.0], pagamento="CREDITO", vip=false, parcelas=12 | objeto novo | APROVADO total=108.00 | APROVADO total=108.00 | PASSOU | Limite superior: 12 parcelas |
+| RT18 | processar x2 | - | 1a: {50.0},PIX ; 2a: precos=null,PIX | 1a chamada aprovada | REPROVADO; ultimoTotal=50.00 (ultimo aprovado) | REPROVADO: Lista de precos nao informada.; ultimoTotal=50.00; ultimoResultado.aprovado=false | PASSOU | Corrige CT18 (EST-01/EST-02) |
+| RT19 | processar -> calcularAcrescimo | - | 1a: {50.0},PIX ; 2a: {999.0}, pagamento=null | 1a chamada aprovada | REPROVADO; ultimoTotal=50.00 | REPROVADO: Forma de pagamento nao informada.; ultimoTotal=50.00 | PASSOU | Corrige CT19 (EST-02/EST-04) |
+| RT20 | processar | - | precos=[40.0, 60.0, 20.0], pagamento="CREDITO", vip=true, parcelas=3 | objeto novo | APROVADO total=116.64 | APROVADO total=116.64 | PASSOU | 3 iteracoes + VIP + parcelado (CT20) |
+| RT21 | processar | - | precos=[0.1, 0.2], pagamento="PIX", vip=false, parcelas=1 | objeto novo | APROVADO total=0.30 | APROVADO total=0.30 | PASSOU | Corrige CT21: BigDecimal exato (EST-10) |
+| RT22 | processar | - | precos=[NaN, 50.0], pagamento="PIX", vip=false, parcelas=1 | objeto novo | REPROVADO (motivo contem "finito") | REPROVADO: Preco do item 0 nao e um numero finito: NaN | PASSOU | Corrige CT22 (EST-05) |
+| RT23 | processar | - | precos=[Infinity], pagamento="PIX", vip=false, parcelas=1 | objeto novo | REPROVADO (motivo contem "finito") | REPROVADO: Preco do item 0 nao e um numero finito: Infinity | PASSOU | Corrige CT23 (EST-05) |
+| RT24 | processar | - | precos=[100.0], pagamento="CREDITO", vip=false, parcelas=13 | objeto novo | REPROVADO (motivo contem "Maximo de 12") | REPROVADO: Maximo de 12 parcelas. Recebido: 13 | PASSOU | Acima do limite de parcelas (EST-08) |
+| RT25 | processar | - | precos=[100.0], pagamento="PIX", vip=false, parcelas=2 | objeto novo | REPROVADO (motivo contem "PIX nao admite") | REPROVADO: PIX nao admite parcelamento. Recebido: 2 parcelas. | PASSOU | PIX parcelado (EST-08) |
+| RT26 | processar | - | precos=[100.01], pagamento="PIX", vip=true, parcelas=1 | objeto novo | APROVADO total=90.01 | APROVADO total=90.01 | PASSOU | Limite VIP: 100.01 recebe desconto (10.001 -> 10.00) |
+| RT27 | processar | - | precos=[10.005], pagamento="PIX", vip=false, parcelas=1 | objeto novo | REPROVADO (motivo contem "2 casas") | REPROVADO: Preco do item 0 tem mais de 2 casas decimais: 10.005 | PASSOU | Preco com 3 casas decimais |
+| RT28 | processar | - | precos=[0.0, 30.0], pagamento="PIX", vip=false, parcelas=1 | objeto novo | APROVADO total=30.00 | APROVADO total=30.00 | PASSOU | Item com preco 0 (brinde) e aceito |
+| RT29 | processar (concorrente) | - | 8 threads x 2000 chamadas alternando {10.0} e null na MESMA instancia | instancia compartilhada | 0 resultados trocados | 0 resultados trocados | PASSOU | Cada chamada devolve o proprio resultado (EST-02/EST-16) |
+
+Resumo: 29 casos | 29 passaram | 0 falharam

@@ -1,0 +1,32 @@
+// Grafo de fluxo de controle - calcularAcrescimo(...) - codigo ORIGINAL
+// N = 10 nos | E = 13 arestas | P = 1 | V(G) = 13 - 10 + 2 = 5
+digraph calcularAcrescimo {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=14, labelloc=t, nodesep=0.5, ranksep=0.45,
+         label="calcularAcrescimo(String pagamento, double subtotal, int parcelas)\nN = 10   E = 13   P = 1   V(G) = 13 - 10 + 2(1) = 5"];
+  node  [shape=circle, style=filled, fillcolor="#E8F0FE", color="#1A73E8", fontname="Helvetica", fontsize=13, width=0.55, fixedsize=true];
+  edge  [fontname="Helvetica", fontsize=10, color="#444444"];
+
+  n1  [label="1", fillcolor="#D2F4D8", color="#188038"];
+  n2  [label="2", shape=diamond, width=0.75, fillcolor="#FEF7E0", color="#E37400"];
+  n3  [label="3"];
+  n4  [label="4", shape=diamond, width=0.75, fillcolor="#FEF7E0", color="#E37400"];
+  n5  [label="5"]; n6 [label="6"]; n7 [label="7"]; n8 [label="8"]; n9 [label="9"];
+  n10 [label="10", shape=doublecircle, width=0.6, fillcolor="#FCE8E6", color="#C5221F"];
+
+  n1 -> n2;
+  n2 -> n3 [label="\"PIX\""];
+  n2 -> n4 [label="\"CREDITO\""];
+  n2 -> n8 [label="default"];
+  n2 -> n10 [label="pagamento == null\nNullPointerException\n(propaga)", style=dashed, color="#C5221F", fontcolor="#C5221F"];
+  n4 -> n5 [label="V: parcelas > 1"];
+  n4 -> n6 [label="F"];
+  n5 -> n7; n6 -> n7;
+  n3 -> n9 [label="break"];
+  n7 -> n9 [label="break"];
+  n8 -> n9;
+  n9 -> n10 [label="return"];
+
+  legenda [shape=note, fixedsize=false, width=0, style=filled, fillcolor="#FFFFFF", color="#999999", fontsize=10, labeljust=l,
+    label="LEGENDA (caixa informativa, nao e no do grafo)\l1  (L6-7)   entrada; acrescimo = 0\l2  (L8)     switch (pagamento)\l3  (L9-11)  case PIX: acrescimo = 0; break\l4  (L12-13) case CREDITO: if (parcelas > 1)\l5  (L14)    acrescimo = subtotal * 0.08\l6  (L16)    acrescimo = subtotal * 0.03\l7  (L18)    break (fim do if)\l8  (L19-20) default: acrescimo = 0\l9  (L22)    return acrescimo\l10          saida (normal ou excecao)\l--- tracejado = aresta excepcional\l"];
+  { rank=same; n1; legenda; }
+}

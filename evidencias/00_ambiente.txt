@@ -1,0 +1,8 @@
+Data/hora: 2026-11-25 19:41:18 -0300
+Sistema:   Linux 6.18.44-fc-v880 x86_64
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)
+javac 21.0.13.1
+SHA-256 do original (prova de que nao foi alterado):
+2960483f1f89775c5b1466e1121ade1b4d972df75e82038a4442a412c6256876  original/ProcessadorPedidos.java

@@ -1,0 +1,2 @@
+calcularAcrescimo N= 10 E= 13 V(G)= 5 caminhos= 5 posto= 5 arestas cobertas= 13 / 13
+processar N= 14 E= 20 V(G)= 8 caminhos= 8 posto= 8 arestas cobertas= 20 / 20
