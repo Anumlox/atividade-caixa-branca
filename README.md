@@ -92,6 +92,7 @@ java  -cp build/revisado TestesRevisado
 | `evidencias/03_compilacao_revisado.txt` | saída do `javac -Xlint:all` (revisado) |
 | `evidencias/04_saida_testes_revisado.txt` | execução completa dos testes do revisado e matriz gerada |
 | `evidencias/05_verificacao_caminhos_basicos.txt` | posto da matriz caminho × aresta |
+| `evidencias/capturas/*.png` | capturas da saída do terminal da execução acima (seção 7) |
 
 ---
 
@@ -237,6 +238,8 @@ Se as arestas excepcionais **não** fossem modeladas, os valores seriam V(G) = 4
 
 O conjunto é uma **base** e não a lista de todos os caminhos: o laço gera infinitos caminhos possíveis, mas qualquer um deles é combinação linear dos caminhos da base. A independência foi **verificada algebricamente** por `testes/verifica_base_caminhos.py`: o posto da matriz caminho × aresta é 5 e 8, igual a V(G), e todas as arestas são cobertas (`evidencias/05_verificacao_caminhos_basicos.txt`).
 
+![Ambiente, integridade do original e verificação dos caminhos](evidencias/capturas/03_ambiente_e_caminhos.png)
+
 ### `calcularAcrescimo` — 5 caminhos
 
 | Caminho | Nós | Condição de execução | Aresta nova |
@@ -284,6 +287,11 @@ O conjunto é uma **base** e não a lista de todos os caminhos: o laço gera inf
 
 ### 7.1 Código original — 23 casos: 13 passaram, 10 falharam (10 defeitos demonstrados)
 
+**Captura da execução** (`./executar_testes.sh`, saída completa em `evidencias/02_saida_testes_original.txt`):
+
+![Execução dos testes do original](evidencias/capturas/01_testes_original.png)
+
+
 | ID | Método | Caminho | Entrada | Esperado | Observado | Situação |
 |---|---|---|---|---|---|---|
 | CT01 | calcularAcrescimo | C1 | `"PIX"`, 200, 1 | 0.0 | 0.0 | PASSOU |
@@ -315,6 +323,11 @@ O conjunto é uma **base** e não a lista de todos os caminhos: o laço gera inf
 Os 13 caminhos básicos (C1–C5 e P1–P8) tiveram o **caminho percorrido confirmado** pela cópia instrumentada (coluna "percorrido" em `evidencias/02_saida_testes_original.txt`).
 
 ### 7.2 Versão revisada — 29 casos: 29 passaram
+
+**Captura da execução** (saída completa em `evidencias/04_saida_testes_revisado.txt`):
+
+![Execução dos testes do revisado](evidencias/capturas/02_testes_revisado.png)
+
 
 | ID | Corresponde a | Entrada | Esperado | Observado | Situação |
 |---|---|---|---|---|---|
@@ -406,6 +419,7 @@ Isso confirma o que o enunciado aponta: é possível melhorar o código sem redu
 
 - **Grafos e caminhos foram feitos apenas para o original**, como pede a regra 3.1. Para o revisado, V(G) foi obtido por contagem de decisões, sem diagrama.
 - **Sem JUnit/Maven:** optou-se por um mini-framework (`MiniTeste`) para rodar com o JDK puro, sem baixar dependências. Os testes são repetíveis e determinísticos, exceto o RT29, que é um teste de estresse de concorrência. Eles não geram relatório de cobertura (JaCoCo). A cobertura de caminhos foi comprovada pela cópia instrumentada.
+- **As capturas em `evidencias/capturas/`** foram geradas como imagem a partir da saída real do terminal; o conteúdo de texto é idêntico aos logs `.txt` da mesma pasta. Ao rodar `executar_testes.sh`/`.bat` na sua máquina, os logs são regravados.
 - **A cópia instrumentada** reescreve o `for` como `while` equivalente para marcar o nó da condição a cada avaliação. A lógica é a mesma, e os resultados observados vêm sempre do original intacto.
 - **P8 só é exercitável com test double.** Ele prova o comportamento do ramo, não que o ramo seja alcançável em produção.
 - **RT29 (concorrência)** é um teste de estresse: um resultado verde reduz o risco, mas não prova ausência de condição de corrida.
