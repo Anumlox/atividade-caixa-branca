@@ -7,7 +7,7 @@
  * - Para os casos de caminho basico, a copia instrumentada
  *   ProcessadorPedidosRastreado confirma o caminho percorrido no grafo.
  *
- * Execucao: ver executar_testes.sh / executar_testes.bat na raiz.
+ * Execucao: ver testes/executar_testes.sh ou testes/executar_testes.bat.
  */
 public class TestesOriginal {
 

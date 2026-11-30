@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Compila e executa os testes do ORIGINAL e do REVISADO, gravando as evidencias.
-# Requisitos: JDK 17+ (javac/java no PATH). Uso: ./executar_testes.sh
+# Requisitos: JDK 17+ (javac/java no PATH). Uso (na raiz): testes/executar_testes.sh
 set -u
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."   # roda a partir da raiz do repositorio
 mkdir -p build/original build/revisado evidencias
 
 {

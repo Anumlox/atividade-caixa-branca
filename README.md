@@ -1,8 +1,8 @@
 # Atividade — Teste de Caixa Branca · Cenário 3: Processamento de Pedidos
 
-**Disciplina:** UX/UI e Testes de Software (AS406TSN1) — Facens
-**Aluno:** Nicolas Gomes Ferreira
-**Classe analisada:** `ProcessadorPedidos` — métodos principais `calcularAcrescimo(...)` e `processar(...)`
+- **Disciplina:** UX/UI e Testes de Software (AS406TSN1) — Facens
+- **Aluno:** Nicolas Gomes Ferreira — RA 251141
+- **Classe analisada:** `ProcessadorPedidos` — métodos principais `calcularAcrescimo(...)` e `processar(...)`
 
 ---
 
@@ -45,10 +45,10 @@ atividade-caixa-branca/
 │   ├── original/TestesOriginal.java      # testes do legado (CT01–CT23)
 │   ├── original/ProcessadorPedidosRastreado.java  # cópia instrumentada que registra o caminho percorrido
 │   ├── revisado/TestesRevisado.java      # testes da versão revisada (RT01–RT29)
-│   └── verifica_base_caminhos.py         # prova de independência linear dos caminhos
+│   ├── verifica_base_caminhos.py         # prova de independência linear dos caminhos
+│   └── executar_testes.sh / .bat         # procedimento reproduzível (compila, executa e grava evidências)
 ├── diagramas/                            # .dot (fonte Graphviz) + .png + .svg dos dois grafos
 ├── evidencias/                           # saídas reais de compilação e execução
-├── executar_testes.sh / executar_testes.bat
 ├── PLANO_DE_TESTE.xlsx                   # modelo oficial; só a aba CAIXA BRANCA (ESTÁTICO) preenchida
 └── README.md
 ```
@@ -62,11 +62,12 @@ atividade-caixa-branca/
 **Requisito:** JDK 17 ou superior (`java` e `javac` no PATH). Não há dependências externas (nem Maven nem JUnit), então os testes rodam em qualquer máquina com JDK. O Python 3 com `numpy` é opcional e serve só para a verificação algébrica dos caminhos.
 
 ```bash
-# Linux / macOS / Git Bash
-./executar_testes.sh
-
+# Na raiz do repositório
 # Windows (cmd)
-executar_testes.bat
+testes\executar_testes.bat
+
+# Linux / macOS / Git Bash
+testes/executar_testes.sh
 ```
 
 O script:
@@ -287,7 +288,7 @@ O conjunto é uma **base** e não a lista de todos os caminhos: o laço gera inf
 
 ### 7.1 Código original — 23 casos: 13 passaram, 10 falharam (10 defeitos demonstrados)
 
-**Captura da execução** (`./executar_testes.sh`, saída completa em `evidencias/02_saida_testes_original.txt`):
+**Captura da execução** (`testes/executar_testes.sh`, saída completa em `evidencias/02_saida_testes_original.txt`):
 
 ![Execução dos testes do original](evidencias/capturas/01_testes_original.png)
 
@@ -419,7 +420,7 @@ Isso confirma o que o enunciado aponta: é possível melhorar o código sem redu
 
 - **Grafos e caminhos foram feitos apenas para o original**, como pede a regra 3.1. Para o revisado, V(G) foi obtido por contagem de decisões, sem diagrama.
 - **Sem JUnit/Maven:** optou-se por um mini-framework (`MiniTeste`) para rodar com o JDK puro, sem baixar dependências. Os testes são repetíveis e determinísticos, exceto o RT29, que é um teste de estresse de concorrência. Eles não geram relatório de cobertura (JaCoCo). A cobertura de caminhos foi comprovada pela cópia instrumentada.
-- **As capturas em `evidencias/capturas/`** foram geradas como imagem a partir da saída real do terminal; o conteúdo de texto é idêntico aos logs `.txt` da mesma pasta. Ao rodar `executar_testes.sh`/`.bat` na sua máquina, os logs são regravados.
+- **As capturas em `evidencias/capturas/`** foram geradas como imagem a partir da saída real do terminal; o conteúdo de texto é idêntico aos logs `.txt` da mesma pasta. Ao rodar `testes/executar_testes.sh`/`.bat`, os logs são regravados.
 - **A cópia instrumentada** reescreve o `for` como `while` equivalente para marcar o nó da condição a cada avaliação. A lógica é a mesma, e os resultados observados vêm sempre do original intacto.
 - **P8 só é exercitável com test double.** Ele prova o comportamento do ramo, não que o ramo seja alcançável em produção.
 - **RT29 (concorrência)** é um teste de estresse: um resultado verde reduz o risco, mas não prova ausência de condição de corrida.

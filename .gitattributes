@@ -1,6 +1,0 @@
-*.sh  text eol=lf
-*.bat text eol=crlf
-*.java text eol=lf
-*.md text eol=lf
-*.xlsx binary
-*.png binary
